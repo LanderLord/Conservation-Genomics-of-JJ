@@ -14,8 +14,8 @@ colnames(alfreq) <- geno$SNP_ID
 sample_info <- read.csv("sample_geo.csv", stringsAsFactors=FALSE)
 sample_info <- sample_info[match(rownames(alfreq), sample_info$SampleID),]
 coord <- as.matrix(sample_info[,c("lon","lat")])
-#Load bio-climatic variables, in this study, we used elev, bio2, bio8, bio13, and bio18
-vec <- c("elev","bio_8","bio_18","bio_2","bio_13")
+#Load bio-climatic variables, in this study, we used bio2, bio3, bio8, bio13, and bio19
+vec <- c("bio_2","bio_3","bio_8","bio_13","bio_19")
 load_stack <- function(path){
   files <- list.files(path, pattern="\\.tif$", full.names=TRUE)
   stk <- stack(files[match(paste0(vec,".tif"), basename(files))])
