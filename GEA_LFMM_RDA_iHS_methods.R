@@ -58,8 +58,6 @@ END{
   print "SNP_ID\tall_env\tsig_env\tn_sig_env"
   for(snp in all_env){print snp, all_env[snp], (snp in sig_env ? sig_env[snp] : "none"), (snp in n_sig ? n_sig[snp] : 0)}
 }' lfmm_all_combined.tsv | (head -n1; tail -n +2 | sort -k1,1) > snp_env_count.tsv
-#keep SNPs significant in >= 2 environments
-awk -F"\t" 'NR>1 && $4>=2' snp_env_count.tsv > multi_env_candidate.snp
 
 ####RDA#####
 #For more Redundancy Analysis (RDA) details, please refer to https://popgen.nescent.org/2018-03-27_RDA_GEA.html
