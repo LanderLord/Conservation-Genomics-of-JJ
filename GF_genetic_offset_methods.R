@@ -7,7 +7,7 @@ library(gradientForest)#version 0.1-24
 library(raster); library(dplyr); library(fields); library(geosphere)
 library(foreach); library(doParallel)
 #Load pop allele frequency (individual x SNP, genotype coded 0/1/2)
-geno <- read.delim("417snps_genotype_matrix.tsv", sep=",", header=TRUE, check.names=FALSE)
+geno <- read.delim("snps_genotype_matrix.tsv", sep=",", header=TRUE, check.names=FALSE)
 alfreq <- t(as.matrix(geno[,-1]))/2
 colnames(alfreq) <- geno$SNP_ID
 #Load sampling coordinates and align sample order
