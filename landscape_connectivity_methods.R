@@ -16,7 +16,7 @@ library(doParallel)
 #Load sample coordinates and genetic distance
 env <- read.csv("GEBV_WITH_LONLAT.csv", header = TRUE)
 sp.dat <- SpatialPoints(env[, c("lon", "lat")])
-geno <- t(read.table("417snps_genotype_matrix.tsv", sep = ",",
+geno <- t(read.table("snps_genotype_matrix.tsv", sep = ",",
                      header = TRUE, row.names = 1, check.names = FALSE))
 gen.dist <- as.matrix(dist(geno))
 #Optimization with CIRCUITSCAPE (v4) in julia platform
@@ -57,7 +57,7 @@ library(geosphere)
 #read sample info, genetic distance and geographic (Haversine) distance
 info <- read.csv("GEBV_WITH_LONLAT.csv", stringsAsFactors = FALSE)[, c("SampleID", "lon", "lat", "population")]
 rownames(info) <- info$SampleID
-geno <- t(read.table("417snps_genotype_matrix.tsv", sep = ",",
+geno <- t(read.table("snps_genotype_matrix.tsv", sep = ",",
                      header = TRUE, row.names = 1, check.names = FALSE))
 geno <- geno[rownames(info), ]
 gen.dist <- as.matrix(dist(geno))
